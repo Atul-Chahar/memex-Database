@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+output/
+dist/
+build/
+.pnp
+.pnp.js
+test-results/
+playwright-report/
+playwright/.cache/
+.venv/
+.env
+.env.local
+.DS_Store
+*.log

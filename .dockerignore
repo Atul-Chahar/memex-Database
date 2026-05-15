@@ -1,0 +1,59 @@
+# Git
+.git
+.gitignore
+
+# Node modules (not needed for Python image)
+node_modules
+web-ui/node_modules
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+*.egg-info
+.eggs
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Docs
+*.md
+docs/
+wiki/
+meta/
+_raw-sources/
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+tests/
+**/tests/
+**/__pycache__/
+
+# Build artifacts
+dist/
+build/
+*.egg
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+config/local.json
+
+# Temporary
+tmp/
+temp/
+*.tmp

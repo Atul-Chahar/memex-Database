@@ -1,0 +1,7 @@
+wiki_path: ../wiki
+llm_provider: claude
+llm_model: claude-sonnet-4-20250514
+llm_api_key: env:ANTHROPIC_API_KEY
+ollama_host: http://localhost:11434
+embeddings_model: all-MiniLM-L6-v2
+log_level: info

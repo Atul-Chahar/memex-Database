@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+.turbo/
+
+# Environment
+.env
+.env.local
+.env*.local
+
+# Editors / OS
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Wiki internals (Obsidian config)
+wiki/.obsidian/
+
+# Python venvs
+mcp-server/.venv/
+.venv/
+venv/
+
+# Symlink (managed locally)
+memex_api
+
+# Test artifacts
+web-ui/test-results/
+web-ui/playwright-report/
+web-ui/playwright-results.json
+
+# Docker
+*.log
+
+# Claude/Agent local state
+.claude/

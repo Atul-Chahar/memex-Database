@@ -1,0 +1,53 @@
+services:
+  memex-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "8080:8080"
+    environment:
+      - MEMEX_API_PORT=8080
+      - MEMEX_API_KEY=${MEMEX_API_KEY:-}
+    volumes:
+      - ./wiki:/app/wiki:ro
+      - memex-config:/root/.memex
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8080/health')\""]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - memex-net
+
+  web-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.webui
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://memex-api:8080
+      - NEXT_PUBLIC_API_KEY=${MEMEX_API_KEY:-}
+    depends_on:
+      memex-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    networks:
+      - memex-net
+
+volumes:
+  memex-config:
+    driver: local
+
+networks:
+  memex-net:
+    driver: bridge
